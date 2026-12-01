@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FAF7F0;
+    color: #242424;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5 { letter-spacing: -0.02em; line-height: 1.15; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #FAF7F0; }
+  ::-webkit-scrollbar-thumb { background: #3B8C68; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #173D32; }
+}
+
+@layer components {
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-forest text-white px-7 py-3.5 rounded-2xl
+           text-sm font-semibold tracking-wide
+           transition-all duration-200
+           hover:bg-green hover:shadow-float active:scale-[0.97];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-cream text-forest border border-forest/20 px-7 py-3.5 rounded-2xl
+           text-sm font-semibold tracking-wide
+           transition-all duration-200
+           hover:border-forest hover:bg-forest/5 active:scale-[0.97];
+  }
+  .btn-orange {
+    @apply inline-flex items-center justify-center gap-2
+           bg-orange text-white px-7 py-3.5 rounded-2xl
+           text-sm font-semibold tracking-wide
+           transition-all duration-200
+           hover:bg-[#d4683a] hover:shadow-float active:scale-[0.97];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-forest px-5 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-150;
+  }
+  .btn-ghost:hover { background-color: rgba(23,61,50,0.08); }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-3xl shadow-card overflow-hidden
+           transition-all duration-300;
+  }
+  .card:hover { @apply shadow-card-hover -translate-y-0.5; }
+
+  .card-flat {
+    @apply bg-white rounded-3xl overflow-hidden;
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply w-full bg-white border border-forest/15 rounded-2xl
+           px-5 py-3.5 text-sm text-charcoal placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-forest/25
+           focus:border-forest/50 transition-all duration-200;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-green  { background-color: rgba(59,140,104,0.12); color: #3B8C68; }
+  .badge-orange { background-color: rgba(232,121,69,0.12); color: #E87945; }
+  .badge-gold   { background-color: rgba(214,174,105,0.15); color: #9E7230; }
+  .badge-red    { @apply bg-red-50    text-red-600; }
+  .badge-blue   { @apply bg-blue-50   text-blue-600; }
+
+  /* ── Section headers ── */
+  .section-label {
+    @apply text-xs font-bold tracking-widest uppercase text-green mb-3;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-forest leading-tight;
+  }
+
+  /* ── Skeleton ── */
+  .skeleton {
+    @apply bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100
+           bg-[length:200%_100%] rounded-2xl animate-pulse;
+  }
+}
+
+/* Page fade-in */
+.page-enter { animation: fadeUp 0.4s ease-out both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* Veg indicator */
+.veg-dot   { @apply inline-block w-2 h-2 rounded-full bg-green; }
+.nonveg-dot { @apply inline-block w-2 h-2 rounded-full bg-red-500; }
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #173D32 0%, #3B8C68 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
